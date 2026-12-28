@@ -1,0 +1,2 @@
+# Signalling API
+HTTPS on TCP 8443 returns 204 for ordinary HTTP requests. Native WSS clients use /v1/<room>. Browser Origin headers are rejected. See [wire format](PROTOCOL.md). Invalid room paths, extra peers and repeated offers or answers are rejected with close code 1008. Only one queued offer is held. Either disconnect removes the room and terminates its partner. A 15-second heartbeat detects lost peers. The relay caps active rooms at 64. There is no account endpoint.

@@ -1,0 +1,22 @@
+.build/
+.swiftpm/
+node_modules/
+dist/
+*.pem
+*.key
+.env
+.DS_Store
+# Local requirements, signing settings and packaged builds
+docs/BRIEF.md
+Signing.local.xcconfig
+*.ipa
+*.app/
+*.apk
+*.mobileprovision
+*.p12
+*.p8
+*.cer
+*.jks
+*.keystore
+.env.*
+!.env.example

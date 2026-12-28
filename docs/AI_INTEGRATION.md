@@ -1,0 +1,2 @@
+# Deferred AI gate
+No AI provider receives frames or instructions. No Skydive interface is assumed. At phase 7 verify supported official interfaces, isolate the provider from manual control, require separate consent for screen disclosure and gate sensitive actions on explicit approval. Test untrusted on-screen instructions, timeout, action limits and immediate manual takeover before enabling execution.
