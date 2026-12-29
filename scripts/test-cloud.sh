@@ -15,6 +15,8 @@ psql -X -h "$tmp" -d postgres -v ON_ERROR_STOP=1 <<'SQL'
 create role anon;
 create role authenticated;
 create schema auth;
+create table auth."user" (id text primary key);
+insert into auth."user" values ('alice'),('bob');
 create function auth.uid() returns text language sql stable as $$ select current_setting('bridge.uid') $$;
 grant usage on schema auth to authenticated;
 \i migrations/20261229064256_create_devices.sql
@@ -39,4 +41,7 @@ do $$ begin
   update devices set label='Renamed';
   if not found then raise exception 'owner update failed'; end if;
 end $$;
+reset role;
+\i migrations/20261229065648_bridge_schema.sql
+\i tests/cloud.sql
 SQL

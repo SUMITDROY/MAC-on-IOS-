@@ -28,3 +28,6 @@ Mac and iPhone updated. Automatic simulator recovery and device preference readb
 
 ## AWS development backend
 Gen 3 configuration added for private authentication and owner-scoped device inventory. No WAN transport changes.
+
+## Cloud schema
+Added seven tables alongside devices, enforced identity references, and tested key revocation and tenant isolation locally. Native app integration and live enforcement remain open.

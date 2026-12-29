@@ -105,4 +105,4 @@ Verification checks signalling, Swift tests, Flutter analysis and widget tests. 
 [Architecture](ARCHITECTURE.md) · [Roadmap](ROADMAP.md) · [Progress](PROGRESS.md) · [Engineering guide](skills.md) · [Project index](memory.md) · [Decision log](decision.md)
 
 ## AWS development backend
-[Amplify Gen 3 setup and database tests](docs/AMPLIFY.md) cover private sign-in and device inventory. The native apps still use attended LAN pairing.
+[Amplify Gen 3 setup and database tests](docs/AMPLIFY.md) cover private sign-in and the [eight-table database schema](docs/DATABASE.md). The native apps still use attended LAN pairing.

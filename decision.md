@@ -32,3 +32,6 @@ Build 5 keeps a healthy peer across minimize. Probe on return, wait for foregrou
 
 ## 011 · Amplify Gen 3
 Use managed email authentication with registration disabled and PostgreSQL row-level security. Only the owner can manage device metadata. Enrollment and remote control require separate authorization.
+
+## 012 · Device trust and ownership
+Use Amplify identities and owner-scoped composite references. Bind each pairing to two enrolled keys. Only trusted backend code writes authorization, audit and telemetry rows. Revocation closes dependent database sessions. No media or credential persistence. See docs/DATABASE.md.

@@ -25,3 +25,5 @@ Build 4 local scrolling lives in apps/mobile/lib/desktop_scroll.dart with gestur
 Build 5 uses foreground probes in link.dart and main.dart. Mac preference allowMediaSelection in Session.swift. See decision 010.
 
 Cloud configuration lives in amplify.jsonc and migrations/. See docs/AMPLIFY.md and scripts/test-cloud.sh.
+
+Eight application tables and access rules are documented in docs/DATABASE.md. Regression fixtures live in tests/cloud.sql.

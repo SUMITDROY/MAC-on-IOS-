@@ -62,3 +62,6 @@ Simulator Home and reopen passed. A separate 16-second SIGSTOP of the simulator 
 
 ## Gen 3
 Run scripts/test-cloud.sh with PostgreSQL tools. Tests simulate two owners on a temporary isolated cluster and check anonymous grants and cross-owner visibility. See AMPLIFY.md.
+
+## Cloud schema regression
+PostgreSQL 14 local tests passed with two synthetic owners, an existing device before migration, owner isolation across eight tables, enrollment protection, invalid cross-owner key and metric links, expired and repeated approval, duplicate session denial, session history, key revocation, terminal session denial and account cleanup. No physical network changes or live user fixtures.
