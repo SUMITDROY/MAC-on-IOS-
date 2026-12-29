@@ -2,7 +2,7 @@
   "name": "mac-on-ios",
   "deploy": {
     "install": "echo No dependencies",
-    "build": "test -f site/index.html",
+    "build": "test -f site/index.html && node scripts/publish-client.cjs",
     "output_directory": "site"
   },
   "backend": {

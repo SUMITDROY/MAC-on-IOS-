@@ -24,3 +24,4 @@ Signing.local.xcconfig
 .secrets/
 amplify.local.json
 .amplify/
+site/client.json

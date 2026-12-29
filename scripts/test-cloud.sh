@@ -43,5 +43,7 @@ do $$ begin
 end $$;
 reset role;
 \i migrations/20261229065648_bridge_schema.sql
+\i migrations/20261229070718_direct_invites.sql
 \i tests/cloud.sql
+\i tests/direct.sql
 SQL
