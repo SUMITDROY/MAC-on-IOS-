@@ -1,3 +1,4 @@
+import 'direct.dart';
 import 'dart:async';
 import 'package:flutter/services.dart';
 import 'package:crypto/crypto.dart';
@@ -144,14 +145,47 @@ class DesktopLink extends ChangeNotifier {
     }
   }
 
-  Future<void> _answer(String offer) async {
+  Future<void> connectDirect(DirectClient client, DirectOffer offer) async {
+    try {
+      await _initialized;
+      if (closed) return;
+      final sdp = await _answer(offer.sdp, internet: true);
+      if (closed) return;
+      await client.answer(offer, sdp);
+      client.close();
+      final deadline = DateTime.now().add(const Duration(seconds: 110));
+      while (!closed) {
+        await Future<void>.delayed(const Duration(seconds: 1));
+        if (!ready && DateTime.now().isAfter(deadline)) {
+          status =
+              'Unable to connect directly. Check Mac approval or try a different network. Paid relay is off.';
+          break;
+        }
+        if (ready && _clock.isRunning && _clock.elapsed.inSeconds > 10) break;
+      }
+    } catch (failure) {
+      status = failure is DirectFailure
+          ? 'Unable to connect. ${failure.message}'
+          : 'Unable to negotiate a direct WebRTC session.';
+    } finally {
+      client.close();
+      await end();
+    }
+  }
+
+  Future<String> _answer(String offer, {bool internet = false}) async {
     final pc = await createPeerConnection({
-      'iceServers': [],
+      'iceServers': [
+        if (internet)
+          {
+            'urls': [directStun],
+          },
+      ],
       'sdpSemantics': 'unified-plan',
     });
     if (closed) {
       await pc.dispose();
-      return;
+      throw const FormatException();
     }
     _peer = pc;
     pc.onTrack = (e) {
@@ -256,6 +290,7 @@ class DesktopLink extends ChangeNotifier {
         : 'Restoring live stream…';
     _socket?.add(jsonEncode({'type': 'answer', 'sdp': answer}));
     notifyListeners();
+    return answer;
   }
 
   Future<void> send(Map<String, Object> event) async {

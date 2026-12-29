@@ -27,3 +27,5 @@ Build 5 uses foreground probes in link.dart and main.dart. Mac preference allowM
 Cloud configuration lives in amplify.jsonc and migrations/. See docs/AMPLIFY.md and scripts/test-cloud.sh.
 
 Eight application tables and access rules are documented in docs/DATABASE.md. Regression fixtures live in tests/cloud.sql.
+
+Internet mode lives in Direct.swift, direct.dart, direct_invites migration and docs/INTERNET.md. Test with scripts/test-cloud.sh and scripts/verify.sh.

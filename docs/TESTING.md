@@ -65,3 +65,6 @@ Run scripts/test-cloud.sh with PostgreSQL tools. Tests simulate two owners on a 
 
 ## Cloud schema regression
 PostgreSQL 14 local tests passed with two synthetic owners, an existing device before migration, owner isolation across eight tables, enrollment protection, invalid cross-owner key and metric links, expired and repeated approval, duplicate session denial, session history, key revocation, terminal session denial and account cleanup. No physical network changes or live user fixtures.
+
+## Internet preview
+Local SQL checks passed for owner isolation, expiry, replacement and one answer. Live anonymous metadata request returned HTTP 401. Flutter tests and Swift tests passed. Signed builds launched. Still need authenticated pairing, Mac approval, an independent cellular network, video and input verification.

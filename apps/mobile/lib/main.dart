@@ -1,3 +1,4 @@
+import 'direct.dart';
 import 'dart:async';
 import 'desktop_scroll.dart';
 import 'dart:io';
@@ -47,6 +48,43 @@ class JoinForm extends StatefulWidget {
 
 class _JoinFormState extends State<JoinForm> {
   final field = TextEditingController();
+  final email = TextEditingController(), password = TextEditingController();
+  DirectClient? signingIn;
+  Future<void> internet() async {
+    if (signingIn != null) return;
+    final client = DirectClient();
+    setState(() {
+      signingIn = client;
+      error = null;
+    });
+    try {
+      final pending = client.login(email.text.trim(), password.text);
+      password.clear();
+      final offer = await pending;
+      if (!mounted) {
+        client.close();
+        return;
+      }
+      Navigator.push(
+        context,
+        MaterialPageRoute<void>(
+          builder: (_) => Desktop(directEndpoint, direct: (client, offer)),
+        ),
+      );
+    } catch (failure) {
+      client.close();
+      if (mounted) {
+        setState(
+          () => error = failure is DirectFailure
+              ? failure.message
+              : 'Cannot reach Bridge. Check your internet connection.',
+        );
+      }
+    } finally {
+      if (mounted) setState(() => signingIn = null);
+    }
+  }
+
   String? error;
   @override
   void initState() {
@@ -111,6 +149,9 @@ class _JoinFormState extends State<JoinForm> {
 
   @override
   void dispose() {
+    signingIn?.close();
+    email.dispose();
+    password.dispose();
     field.dispose();
     super.dispose();
   }
@@ -138,8 +179,36 @@ class _JoinFormState extends State<JoinForm> {
         textAlign: TextAlign.center,
       ),
       const SizedBox(height: 24),
+      ExpansionTile(
+        title: const Text('Internet · Direct connection'),
+        children: [
+          const Text(
+            'Start internet pairing on the Mac. Sign in with the same Bridge account. No paid relay.',
+          ),
+          TextField(
+            controller: email,
+            keyboardType: TextInputType.emailAddress,
+            autocorrect: false,
+            decoration: const InputDecoration(labelText: 'Bridge email'),
+          ),
+          TextField(
+            controller: password,
+            obscureText: true,
+            autocorrect: false,
+            enableSuggestions: false,
+            decoration: const InputDecoration(labelText: 'Bridge password'),
+          ),
+          FilledButton(
+            onPressed: signingIn == null ? internet : null,
+            child: Text(
+              signingIn == null ? 'Connect over internet' : 'Signing in…',
+            ),
+          ),
+          if (error != null) Text(error!),
+        ],
+      ),
       OutlinedButton.icon(
-        onPressed: scan,
+        onPressed: signingIn == null ? scan : null,
         icon: const Icon(Icons.qr_code_scanner),
         label: const Text('Scan Mac QR code'),
       ),
@@ -167,7 +236,8 @@ class _JoinFormState extends State<JoinForm> {
 
 class Desktop extends StatefulWidget {
   final Uri uri;
-  const Desktop(this.uri, {super.key});
+  final (DirectClient, DirectOffer)? direct;
+  const Desktop(this.uri, {super.key, this.direct});
   @override
   State<Desktop> createState() => _DesktopState();
 }
@@ -194,6 +264,10 @@ class _DesktopState extends State<Desktop> with WidgetsBindingObserver {
     int delay = 1;
     DateTime? until;
     while (mounted && !exiting) {
+      if (widget.direct case (final client, final offer)) {
+        await link.connectDirect(client, offer);
+        return;
+      }
       await link.connect(widget.uri);
       if (!mounted || exiting || link.ticket == null) return;
       if (link.receivedTicket) {

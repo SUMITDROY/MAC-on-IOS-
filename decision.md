@@ -35,3 +35,6 @@ Use managed email authentication with registration disabled and PostgreSQL row-l
 
 ## 012 · Device trust and ownership
 Use Amplify identities and owner-scoped composite references. Bind each pairing to two enrolled keys. Only trusted backend code writes authorization, audit and telemetry rows. Revocation closes dependent database sessions. No media or credential persistence. See docs/DATABASE.md.
+
+## 013 · Direct internet only
+Use the existing Amplify Basic plan, authenticated temporary offers and AWS STUN. No paid relay or metered signalling channel. Both people must compare codes. Network compatibility is limited.

@@ -31,6 +31,8 @@ struct Menu: View {
 }
 struct Pairing: View {
   @ObservedObject var session: Session
+  @State private var email = ""
+  @State private var password = ""
   @State private var address = ""
   @State private var launched = false
   @State private var screen = CGPreflightScreenCaptureAccess()
@@ -57,6 +59,17 @@ struct Pairing: View {
         Picker("Stream", selection: $session.quality) {
           ForEach(Quality.allCases, id: \.self) { Text($0.rawValue).tag($0) }
         }
+        DisclosureGroup("Internet · Direct connection") {
+          TextField("Bridge account email", text: $email)
+          SecureField("Bridge password", text: $password)
+          Button("Start internet pairing") {
+            session.internetInvite(
+              email: email.trimmingCharacters(in: .whitespacesAndNewlines), password: password)
+            password = ""
+          }.disabled(email.isEmpty || password.isEmpty)
+          Text("Sign in on both devices. Approval on this Mac is required. No paid relay.").font(
+            .caption)
+        }
         Button("Create Wi-Fi invitation") { session.start() }.buttonStyle(.borderedProminent)
         Button("Connect iPhone Simulator") { session.start(simulator: true) }
         DisclosureGroup("Custom signalling server") {
@@ -78,7 +91,11 @@ struct Pairing: View {
           Text(session.code).font(.title.monospaced().bold()).textSelection(.enabled)
           Text("Only approve if this code matches the one on your device.").multilineTextAlignment(
             .center)
-          Text("The phone may route Mac audio and reconnect for 5 minutes.").font(.caption)
+          Text(
+            session.internet
+              ? "Direct internet session. The phone may route Mac audio."
+              : "The phone may route Mac audio and reconnect for 5 minutes."
+          ).font(.caption)
           Button("Codes match · Allow screen and control") { session.approve() }.buttonStyle(
             .borderedProminent
           ).disabled(!screen || !control)

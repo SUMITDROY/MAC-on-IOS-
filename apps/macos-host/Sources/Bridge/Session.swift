@@ -34,8 +34,9 @@ struct Description: Codable { let type, sdp: String }
   private var answer: String?
   private var keepAwake: NSObjectProtocol?
   private var approved = false
-  private func makeOffer() async throws -> String {
+  private func makeOffer(internet: Bool = false) async throws -> String {
     let config = RTCConfiguration()
+    if internet { config.iceServers = [RTCIceServer(urlStrings: [Direct.stun])] }
     config.sdpSemantics = .unifiedPlan
     let constraints = RTCMediaConstraints(mandatoryConstraints: nil, optionalConstraints: nil)
     guard let pc = factory.peerConnection(with: config, constraints: constraints, delegate: nil)
@@ -78,6 +79,36 @@ struct Description: Codable { let type, sdp: String }
       throw URLError(.timedOut)
     }
     return local
+  }
+  @Published private(set) var internet = false
+  func internetInvite(email: String, password: String) {
+    guard work == nil else { return }
+    internet = true
+    status = "Signing in to Bridge"
+    work = Task {
+      let service = Direct()
+      defer { service.finish() }
+      do {
+        try await service.signIn(email, password: password)
+        try Task.checkCancellation()
+        status = "Gathering direct network addresses"
+        let offer = try await makeOffer(internet: true)
+        try await service.publish(offer)
+        try Task.checkCancellation()
+        status = "Internet · Open Bridge on your phone within 2 minutes"
+        let remote = try await service.waitForAnswer()
+        try Task.checkCancellation()
+        try receive(Description(type: "answer", sdp: remote), local: offer)
+        Task { [weak self, weak current = peer] in
+          try? await Task.sleep(for: .seconds(90))
+          if let self, let current, self.peer === current, !self.approved {
+            self.stop("Approval expired")
+          }
+        }
+      } catch {
+        if !Task.isCancelled { stop(error.localizedDescription) }
+      }
+    }
   }
   private var localRelay: Local?
   func start(_ address: String = "", simulator: Bool = false) {
@@ -230,7 +261,10 @@ struct Description: Codable { let type, sdp: String }
         if let localRelay, (error as? URLError)?.code == .timedOut {
           try? localRelay.send(Description(type: "pause", sdp: ""))
         } else {
-          stop("Could not share · \(error.localizedDescription)")
+          stop(
+            internet && (error as? URLError)?.code == .timedOut
+              ? "Direct connection failed. Try another network. Paid relay is off."
+              : "Could not share · \(error.localizedDescription)")
         }
       }
     }
@@ -238,6 +272,7 @@ struct Description: Codable { let type, sdp: String }
   var active: Bool { work != nil }
   func stop(_ message: String = "Offline") {
     approved = false
+    internet = false
     deviceStatus = ""
     if let keepAwake {
       ProcessInfo.processInfo.endActivity(keepAwake)

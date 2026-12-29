@@ -1,10 +1,10 @@
 # Bridge · Mac on iOS
 
-Control your Mac from an iPhone on the same trusted Wi-Fi network. Bridge streams the main display through WebRTC and sends taps, pointer movement and keyboard input back to the Mac. Pair with a QR code and approve the session on the Mac.
+Control your Mac from an iPhone on a trusted Wi-Fi network or try [experimental direct internet pairing](docs/INTERNET.md). Bridge streams the main display through WebRTC and sends taps, pointer movement and keyboard input back to the Mac. Pair with a QR code and approve the session on the Mac.
 
 **Development preview** · macOS 14+ · Swift 6 · Flutter · Node.js 22
 
-> Use Bridge on a private LAN. Anyone you approve can see the desktop, click and type. Keep the Mac awake and signed in. Public internet access and unattended login are outside this build.
+> Use Bridge on a private LAN. Anyone you approve can see the desktop, click and type. Keep the Mac awake and signed in. Internet mode requires matching codes and approval on the Mac. Unattended access is unavailable.
 
 ## What works
 
@@ -105,4 +105,4 @@ Verification checks signalling, Swift tests, Flutter analysis and widget tests. 
 [Architecture](ARCHITECTURE.md) · [Roadmap](ROADMAP.md) · [Progress](PROGRESS.md) · [Engineering guide](skills.md) · [Project index](memory.md) · [Decision log](decision.md)
 
 ## AWS development backend
-[Amplify Gen 3 setup and database tests](docs/AMPLIFY.md) cover private sign-in and the [eight-table database schema](docs/DATABASE.md). The native apps still use attended LAN pairing.
+[Amplify Gen 3 setup and database tests](docs/AMPLIFY.md) cover private sign-in and the [eight-table database schema](docs/DATABASE.md). Both native apps also offer experimental account-based direct internet pairing.

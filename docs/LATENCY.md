@@ -172,3 +172,14 @@ Local checks on Darwin arm64. Physical input-to-display unmeasured.
 - WebRTC RTT ms p50/p95 0.0835 0.097958
 - Warm frames 18
 - 640x360 source to renderer ms p50/p95 16.857458 18.80975
+
+## 2026-12-29T07:10:00Z · PASS
+
+Local checks on Darwin arm64. Physical input-to-display unmeasured.
+
+- Loopback WSS exchange ms p50/p95 0.13054199999999128 0.2707919999999717
+- WebRTC RTT ms p50/p95 0.121625 0.160542
+- Warm frames 18
+- 640x360 source to renderer ms p50/p95 14.004709 22.377333
+
+AWS Mumbai STUN binding response from this Mac measured 84 ms once. This is address discovery only. No cellular video latency measured.

@@ -31,3 +31,6 @@ Gen 3 configuration added for private authentication and owner-scoped device inv
 
 ## Cloud schema
 Added seven tables alongside devices, enforced identity references, and tested key revocation and tenant isolation locally. Native app integration and live enforcement remain open.
+
+## Direct internet preview
+Installed Mac and iOS clients with Amplify sign-in and direct ICE. Live account pairing and cellular video unverified.

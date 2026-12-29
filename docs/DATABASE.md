@@ -37,3 +37,6 @@ Deleting an Amplify user cascades through that user's devices, history, preferen
 ## Verification
 
 Run `scripts/test-cloud.sh` as a non-root user with Node and PostgreSQL tools on PATH. It uses a disposable socket-only cluster with synthetic identities. Never run `tests/cloud.sql` against a deployed database. Review the migration stage in Amplify after each push. A successful stage confirms schema installation. It does not test authenticated API calls.
+
+## Internet invitations
+A ninth temporary signalling table, direct_invites, uses separate owner-only policies and one answer per invitation. See [Internet mode](INTERNET.md) for contents and retention.

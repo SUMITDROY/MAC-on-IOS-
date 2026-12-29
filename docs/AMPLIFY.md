@@ -6,6 +6,6 @@ Run scripts/test-cloud.sh with Node and PostgreSQL tools installed as an unprivi
 
 After deployment, verify the environment and migration status in Amplify. Confirm anonymous device access is denied and registration is disabled before connecting any clients. A working hosted page alone does not establish backend readiness. Keep private configuration, .secrets/, and amplify.local.json outside Git.
 
-This stage leaves LAN pairing unchanged. Native sign-in, device enrollment, internet signalling, relay and remote access remain separate work.
+This stage leaves LAN pairing unchanged. See [direct internet pairing](INTERNET.md) for native sign-in and signalling. Trusted enrollment and relay are separate work.
 
 See [database design](DATABASE.md) for the full schema, session transitions and retention behavior.
