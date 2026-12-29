@@ -29,3 +29,6 @@ Keep full width as the default. A right-edge scroll bar translates the local des
 
 ## 010 · Foreground recovery and persistent device selection
 Build 5 keeps a healthy peer across minimize. Probe on return, wait for foreground before reconnecting, and treat transport errors as recoverable. Keep the same ticket usable during an interrupted negotiation until successful approval rotates it. Reject simultaneous clients and retain the original five-minute grace deadline. This supersedes the immediate consumption rule in 007. Only the device selection opt-in persists in Mac defaults. It applies to every approved session until turned off.
+
+## 011 · Amplify Gen 3
+Use managed email authentication with registration disabled and PostgreSQL row-level security. Only the owner can manage device metadata. Enrollment and remote control require separate authorization.

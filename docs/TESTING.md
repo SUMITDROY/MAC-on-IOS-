@@ -59,3 +59,6 @@ The Flutter widget test dragged the bar from top to bottom and back with a 1000-
 
 ## Build 5
 Simulator Home and reopen passed. A separate 16-second SIGSTOP of the simulator client produced a host pause and automatic return with new receiver reports. Local signalling test interrupted a resume, rejected concurrent use and verified rotation. Via simulator, Core Audio confirmed the real iPhone as default input and AVFoundation read back its preferred camera. No audio or camera recording was performed. Device selection stayed on after Stop. Test physical lock and foreground separately.
+
+## Gen 3
+Run scripts/test-cloud.sh with PostgreSQL tools. Tests simulate two owners on a temporary isolated cluster and check anonymous grants and cross-owner visibility. See AMPLIFY.md.

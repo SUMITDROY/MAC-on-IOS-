@@ -154,3 +154,12 @@ Local checks on Darwin arm64. Physical input-to-display unmeasured.
 - WebRTC RTT ms p50/p95 0.13575 0.167834
 - Warm frames 16
 - 640x360 source to renderer ms p50/p95 17.026375 18.956166
+
+## 2026-12-29T06:44:00Z · PASS
+
+Local checks on Darwin arm64. Physical input-to-display unmeasured.
+
+- Loopback WSS exchange ms p50/p95 0.13183399999996936 0.20129199999999514
+- WebRTC RTT ms p50/p95 0.103083 0.11825
+- Warm frames 18
+- 640x360 source to renderer ms p50/p95 17.0655 18.747667

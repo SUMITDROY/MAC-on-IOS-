@@ -23,3 +23,5 @@ Resume lifecycle spans services/signalling/local.cjs, Session.swift, link.dart a
 Build 4 local scrolling lives in apps/mobile/lib/desktop_scroll.dart with gesture coverage in apps/mobile/test/desktop_scroll_test.dart.
 
 Build 5 uses foreground probes in link.dart and main.dart. Mac preference allowMediaSelection in Session.swift. See decision 010.
+
+Cloud configuration lives in amplify.jsonc and migrations/. See docs/AMPLIFY.md and scripts/test-cloud.sh.

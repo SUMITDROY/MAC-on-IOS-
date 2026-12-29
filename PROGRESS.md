@@ -25,3 +25,6 @@ Updated Mac host launched. Signed development iPhone package staged. LAN resume,
 
 ## Build 5
 Mac and iPhone updated. Automatic simulator recovery and device preference readback passed. Physical lock recovery and actual media in third-party apps remain unverified.
+
+## AWS development backend
+Gen 3 configuration added for private authentication and owner-scoped device inventory. No WAN transport changes.

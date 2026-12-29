@@ -20,3 +20,7 @@ Signing.local.xcconfig
 *.keystore
 .env.*
 !.env.example
+
+.secrets/
+amplify.local.json
+.amplify/

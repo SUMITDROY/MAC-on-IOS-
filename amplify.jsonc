@@ -1,0 +1,18 @@
+{
+  "deploy": {
+    "install": "echo No dependencies",
+    "build": "test -f site/index.html",
+    "output_directory": "site"
+  },
+  "backend": {
+    "auth": {
+      "appName": "Bridge",
+      "emailAndPassword": {
+        "enabled": true,
+        "disableSignUp": true,
+        "minPasswordLength": 14
+      },
+      "session": { "expiresIn": 3600 }
+    }
+  }
+}
