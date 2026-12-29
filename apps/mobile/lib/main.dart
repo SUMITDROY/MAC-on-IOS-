@@ -50,15 +50,25 @@ class _JoinFormState extends State<JoinForm> {
   final field = TextEditingController();
   final email = TextEditingController(), password = TextEditingController();
   DirectClient? signingIn;
+  String loginState = 'Signing in…';
   Future<void> internet() async {
     if (signingIn != null) return;
     final client = DirectClient();
     setState(() {
       signingIn = client;
+      loginState = 'Signing in…';
       error = null;
     });
     try {
-      final pending = client.login(email.text.trim(), password.text);
+      final pending = client.login(
+        email.text.trim(),
+        password.text,
+        progress: (message) {
+          if (mounted && signingIn == client) {
+            setState(() => loginState = message);
+          }
+        },
+      );
       password.clear();
       final offer = await pending;
       if (!mounted) {
@@ -201,7 +211,7 @@ class _JoinFormState extends State<JoinForm> {
           FilledButton(
             onPressed: signingIn == null ? internet : null,
             child: Text(
-              signingIn == null ? 'Connect over internet' : 'Signing in…',
+              signingIn == null ? 'Connect over internet' : loginState,
             ),
           ),
           if (error != null) Text(error!),

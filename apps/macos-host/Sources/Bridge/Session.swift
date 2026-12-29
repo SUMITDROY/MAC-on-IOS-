@@ -75,6 +75,12 @@ struct Description: Codable { let type, sdp: String }
       try await Task.sleep(for: .milliseconds(100))
     }
     try Task.checkCancellation()
+    if internet {
+      guard let local = pc.localDescription?.sdp, local.contains("a=candidate:"),
+        pc.iceGatheringState == .complete || local.contains(" typ srflx")
+      else { throw Direct.Failure.discovery }
+      return local
+    }
     guard pc.iceGatheringState == .complete, let local = pc.localDescription?.sdp else {
       throw URLError(.timedOut)
     }
@@ -93,10 +99,13 @@ struct Description: Codable { let type, sdp: String }
         try Task.checkCancellation()
         status = "Gathering direct network addresses"
         let offer = try await makeOffer(internet: true)
+        status = "Publishing internet invitation"
         try await service.publish(offer)
         try Task.checkCancellation()
         status = "Internet · Open Bridge on your phone within 2 minutes"
-        let remote = try await service.waitForAnswer()
+        let remote = try await service.waitForAnswer { message in
+          if !Task.isCancelled { self.status = message }
+        }
         try Task.checkCancellation()
         try receive(Description(type: "answer", sdp: remote), local: offer)
         Task { [weak self, weak current = peer] in
@@ -106,7 +115,12 @@ struct Description: Codable { let type, sdp: String }
           }
         }
       } catch {
-        if !Task.isCancelled { stop(error.localizedDescription) }
+        if !Task.isCancelled {
+          let reason =
+            Direct.transient(error)
+            ? "Network timeout. Retry on a stable connection." : error.localizedDescription
+          stop(status + " · " + reason)
+        }
       }
     }
   }

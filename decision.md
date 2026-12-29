@@ -38,3 +38,6 @@ Use Amplify identities and owner-scoped composite references. Bind each pairing 
 
 ## 013 · Direct internet only
 Use the existing Amplify Basic plan, authenticated temporary offers and AWS STUN. No paid relay or metered signalling channel. Both people must compare codes. Network compatibility is limited.
+
+## 014 · Internet pairing timeouts
+Retry transient reads and check the exact invitation ID before repeating an uncertain publish. Preserve the two-minute limit and require both codes. Use gathered public candidates when slower interfaces stall. The mobile client waits up to ten two-second intervals for a delayed invitation.

@@ -36,3 +36,5 @@ Added seven tables alongside devices, enforced identity references, and tested k
 Installed Mac and iOS clients with Amplify sign-in and direct ICE. Live account pairing and cellular video unverified.
 
 Build 7 installed with the answer upload fix. Cellular video remains unverified.
+
+Build 8 verified production signalling from Mac to simulator in both start orders. Physical carrier test pending. See docs/TESTING.md.

@@ -31,3 +31,5 @@ Eight application tables and access rules are documented in docs/DATABASE.md. Re
 Internet mode lives in Direct.swift, direct.dart, direct_invites migration and docs/INTERNET.md. Test with scripts/test-cloud.sh and scripts/verify.sh.
 
 Build 7 fixes direct signalling header order in direct.dart. Regression coverage lives in test/direct_http_test.dart.
+
+Direct signalling recovery tests live in DirectTests.swift and direct_test.dart. BRIDGE_TEST_STUN=1 enables the live STUN probe.

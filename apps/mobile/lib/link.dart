@@ -150,8 +150,12 @@ class DesktopLink extends ChangeNotifier {
     try {
       await _initialized;
       if (closed) return;
+      status = 'Finding network addresses…';
+      notifyListeners();
       final sdp = await _answer(offer.sdp, internet: true);
       if (closed) return;
+      status = 'Sending answer to the Mac…';
+      notifyListeners();
       sendingAnswer = true;
       await client.answer(offer, sdp);
       sendingAnswer = false;
@@ -290,7 +294,13 @@ class DesktopLink extends ChangeNotifier {
     await pc.setLocalDescription(await pc.createAnswer());
     if (await pc.getIceGatheringState() !=
         RTCIceGatheringState.RTCIceGatheringStateComplete) {
-      await complete.future.timeout(const Duration(seconds: 12));
+      try {
+        await complete.future.timeout(const Duration(seconds: 12));
+      } on TimeoutException {
+        if (!internet || closed) rethrow;
+        final partial = (await pc.getLocalDescription())?.sdp;
+        if (partial == null || !partial.contains(' typ srflx')) rethrow;
+      }
     }
     final answer = (await pc.getLocalDescription())?.sdp;
     if (answer == null || closed) throw const FormatException();

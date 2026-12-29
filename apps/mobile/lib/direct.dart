@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -84,8 +85,25 @@ class DirectClient {
     return data.isEmpty ? null : jsonDecode(data);
   }
 
-  Future<DirectOffer> login(String email, String password) async {
-    if (await _call('') case {'publishableKey': final String key}) {
+  Future<Object?> _get(String path) async {
+    for (var i = 0; ; i++) {
+      try {
+        return await _call(path);
+      } catch (e) {
+        if (i >= 2 || (e is! TimeoutException && e is! SocketException)) {
+          rethrow;
+        }
+        await Future<void>.delayed(Duration(milliseconds: 400 << i));
+      }
+    }
+  }
+
+  Future<DirectOffer> login(
+    String email,
+    String password, {
+    void Function(String)? progress,
+  }) async {
+    if (await _get('') case {'publishableKey': final String key}) {
       _key = key;
     } else {
       throw const FormatException();
@@ -95,13 +113,14 @@ class DirectClient {
       method: 'POST',
       body: {'email': email, 'password': password},
     );
-    if (await _call('/auth/token') case {'token': final String token}) {
+    if (await _get('/auth/token') case {'token': final String token}) {
       _token = token;
     } else {
       throw const DirectFailure('Bridge sign-in failed.');
     }
-    return DirectOffer.parse(
-      await _call('/rest/direct_invites?select=id,offer&answer=is.null'),
+    progress?.call('Waiting for Mac…');
+    return waitForOffer(
+      () => _get('/rest/direct_invites?select=id,offer&answer=is.null'),
     );
   }
 
@@ -131,4 +150,18 @@ void writeDirectBody(HttpClientRequest request, Map<String, String> body) {
   }
   request.contentLength = bytes.length;
   request.add(bytes);
+}
+
+Future<DirectOffer> waitForOffer(
+  Future<Object?> Function() read, {
+  Duration interval = const Duration(seconds: 2),
+}) async {
+  for (var n = 0; n < 11; n++) {
+    final rows = await read();
+    if (rows is! List || rows.isNotEmpty || n == 10) {
+      return DirectOffer.parse(rows);
+    }
+    await Future<void>.delayed(interval);
+  }
+  throw const DirectFailure('No active invitation on this account.');
 }

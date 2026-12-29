@@ -192,3 +192,23 @@ Local checks on Darwin arm64. Physical input-to-display unmeasured.
 - WebRTC RTT ms p50/p95 0.0615 0.095708
 - Warm frames 18
 - 640x360 source to renderer ms p50/p95 13.704125 14.571042
+
+## 2026-12-29T07:32:31Z · FAIL
+
+Local checks on Darwin arm64. Physical input-to-display unmeasured.
+
+- Loopback WSS exchange ms p50/p95 0.1395419999999774 0.3818339999999978
+- WebRTC RTT ms p50/p95 0.084083 0.112459
+- Warm frames 17
+- 640x360 source to renderer ms p50/p95 14.106916 15.497584
+
+## 2026-12-29T07:34:19Z · PASS
+
+Local checks on Darwin arm64. Physical input-to-display unmeasured.
+
+- Loopback WSS exchange ms p50/p95 0.15808400000000233 0.3685829999999868
+- WebRTC RTT ms p50/p95 0.05375 0.073375
+- Warm frames 18
+- 640x360 source to renderer ms p50/p95 13.787125 15.191583
+
+Direct mode using live Amplify signalling, same-Mac simulator, 2214 × 1440. Receiver RTT samples were 2 ms on build 7 and 1 ms on build 8. AWS STUN public candidates appeared within the first two 100 ms polling ticks in the native test. No cellular RTT measurement.

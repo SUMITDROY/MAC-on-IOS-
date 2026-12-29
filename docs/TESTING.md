@@ -71,3 +71,8 @@ Local SQL checks passed for owner isolation, expiry, replacement and one answer.
 
 ## iPhone build 7 · Direct answer
 Reproduced the Dart HTTP exception from mutating headers after request.add. The new loopback tests verify PATCH and POST body bytes, content type, length and PATCH-only Prefer. The cloud SQL suite and scripts/verify.sh passed including nine Flutter tests. A physical authenticated session requires a new paired run to verify.
+
+## Direct pairing recovery · build 8
+An isolated temporary account on the production Amplify backend paired the Mac with an iOS simulator using direct internet mode. Verified matching codes, explicit approval, new video frames and receiver reports. Repeated with the phone signing in before the host published its invitation. Stopped the session and confirmed deletion of the test identity. Both peers shared one Mac's network. This does not measure cellular traversal.
+
+Use BRIDGE_TEST_STUN=1 swift test --filter DirectTests in apps/macos-host for an optional live public-candidate check. The normal test suite exercises a simulated timeout and delayed offer. For carrier validation, leave the Mac online, switch the paired physical iPhone to cellular and compare both invitation codes before allowing control. Record the last visible phase if a code is missing.
