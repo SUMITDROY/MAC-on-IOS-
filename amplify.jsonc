@@ -1,4 +1,5 @@
 {
+  "name": "mac-on-ios",
   "deploy": {
     "install": "echo No dependencies",
     "build": "test -f site/index.html",
