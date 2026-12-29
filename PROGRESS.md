@@ -34,3 +34,5 @@ Added seven tables alongside devices, enforced identity references, and tested k
 
 ## Direct internet preview
 Installed Mac and iOS clients with Amplify sign-in and direct ICE. Live account pairing and cellular video unverified.
+
+Build 7 installed with the answer upload fix. Cellular video remains unverified.

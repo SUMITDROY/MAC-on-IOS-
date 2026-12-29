@@ -68,3 +68,6 @@ PostgreSQL 14 local tests passed with two synthetic owners, an existing device b
 
 ## Internet preview
 Local SQL checks passed for owner isolation, expiry, replacement and one answer. Live anonymous metadata request returned HTTP 401. Flutter tests and Swift tests passed. Signed builds launched. Still need authenticated pairing, Mac approval, an independent cellular network, video and input verification.
+
+## iPhone build 7 · Direct answer
+Reproduced the Dart HTTP exception from mutating headers after request.add. The new loopback tests verify PATCH and POST body bytes, content type, length and PATCH-only Prefer. The cloud SQL suite and scripts/verify.sh passed including nine Flutter tests. A physical authenticated session requires a new paired run to verify.

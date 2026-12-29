@@ -146,12 +146,18 @@ class DesktopLink extends ChangeNotifier {
   }
 
   Future<void> connectDirect(DirectClient client, DirectOffer offer) async {
+    var sendingAnswer = false;
     try {
       await _initialized;
       if (closed) return;
       final sdp = await _answer(offer.sdp, internet: true);
       if (closed) return;
+      sendingAnswer = true;
       await client.answer(offer, sdp);
+      sendingAnswer = false;
+      if (closed) return;
+      status = 'Match this code on your Mac before approving';
+      notifyListeners();
       client.close();
       final deadline = DateTime.now().add(const Duration(seconds: 110));
       while (!closed) {
@@ -166,7 +172,11 @@ class DesktopLink extends ChangeNotifier {
     } catch (failure) {
       status = failure is DirectFailure
           ? 'Unable to connect. ${failure.message}'
-          : 'Unable to negotiate a direct WebRTC session.';
+          : sendingAnswer
+          ? 'Unable to send the answer to Amplify. Check your network and start pairing again.'
+          : failure is TimeoutException
+          ? 'Unable to gather network addresses in time. Try a different network.'
+          : 'Unable to prepare the WebRTC answer. Start pairing again on your Mac.';
     } finally {
       client.close();
       await end();
@@ -285,6 +295,7 @@ class DesktopLink extends ChangeNotifier {
     final answer = (await pc.getLocalDescription())?.sdp;
     if (answer == null || closed) throw const FormatException();
     code = ticket == null ? verification(offer, answer) : '';
+    if (internet) return answer;
     status = ticket == null
         ? 'Match this code on your Mac before approving'
         : 'Restoring live stream…';

@@ -62,11 +62,7 @@ class DirectClient {
         );
       }
     }
-    if (body != null) {
-      req.headers.contentType = ContentType.json;
-      req.add(utf8.encode(jsonEncode(body)));
-    }
-    if (method == 'PATCH') req.headers.set('Prefer', 'return=representation');
+    if (body != null) writeDirectBody(req, body);
     final response = await req.close().timeout(const Duration(seconds: 12));
     if (path.startsWith('/auth/')) {
       for (final c in response.cookies) {
@@ -124,4 +120,15 @@ class DirectClient {
       );
     }
   }
+}
+
+// Dart freezes headers as soon as the first body bytes are written.
+void writeDirectBody(HttpClientRequest request, Map<String, String> body) {
+  final bytes = utf8.encode(jsonEncode(body));
+  request.headers.contentType = ContentType.json;
+  if (request.method == 'PATCH') {
+    request.headers.set('Prefer', 'return=representation');
+  }
+  request.contentLength = bytes.length;
+  request.add(bytes);
 }
